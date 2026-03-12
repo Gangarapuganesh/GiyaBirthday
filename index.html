@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Giya Birthday Invitation</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+text-align:center;
+overflow-x:hidden;
+background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+}
+
+/* invitation cover */
+
+#cover{
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+#cover button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+background:white;
+color:#ff4081;
+}
+
+/* main content */
+
+.container{
+display:none;
+padding:40px;
+color:white;
+}
+
+h1{
+font-size:48px;
+margin-bottom:20px;
+}
+
+/* event card */
+
+.card{
+background:white;
+color:#333;
+padding:30px;
+border-radius:20px;
+max-width:500px;
+margin:auto;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* countdown */
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.box{
+background:#ff4081;
+padding:15px 20px;
+border-radius:12px;
+color:white;
+font-size:18px;
+}
+
+/* gallery */
+
+.gallery{
+display:flex;
+overflow-x:auto;
+gap:15px;
+padding:20px;
+}
+
+.gallery img{
+width:250px;
+border-radius:15px;
+box-shadow:0 5px 10px rgba(0,0,0,0.3);
+}
+
+/* balloons */
+
+.balloon{
+position:fixed;
+bottom:-100px;
+width:40px;
+height:60px;
+border-radius:50%;
+animation:float 9s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:#ff4081;
+color:white;
+border-radius:20px;
+text-decoration:none;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- invitation screen -->
+
+<div id="cover">
+
+<h2>🎉 You're Invited 🎉</h2>
+<p>Tap to Open Giya's Birthday Invitation</p>
+
+<button onclick="openInvite()">Open Invitation</button>
+
+</div>
+
+
+<!-- main page -->
+
+<div class="container" id="main">
+
+<h1>🎂 Giya's Birthday Celebration 🎂</h1>
+
+<div class="card">
+
+<p>
+
+👧 <b>Birthday Girl:</b> Giya <br>
+👩 <b>Mother:</b> Amulya <br>
+👨 <b>Father:</b> Suresh <br>
+📍 <b>Location:</b> Vardhannapet
+
+</p>
+
+<p style="color:#ff4081">
+
+"Every birthday is a new beginning filled with love and laughter."
+
+</p>
+
+</div>
+
+
+<h2 style="margin-top:30px;">⏳ Countdown</h2>
+
+<div class="countdown">
+
+<div class="box"><span id="days">0</span><br>Days</div>
+<div class="box"><span id="hours">0</span><br>Hours</div>
+<div class="box"><span id="minutes">0</span><br>Minutes</div>
+<div class="box"><span id="seconds">0</span><br>Seconds</div>
+
+</div>
+
+
+<a class="btn"
+href="https://www.google.com/maps/search/Vardhannapet"
+target="_blank">
+
+📍 View Location
+
+</a>
+
+
+<h2 style="margin-top:40px;">📷 Giya Gallery</h2>
+
+<div class="gallery">
+
+<img src="Giya1.jpeg">
+<img src="Giya2.jpeg">
+<img src="Giya3.jpeg">
+<img src="Giya4.jpeg">
+<img src="Giya5.jpeg">
+<img src="Giyaparents.jpeg">
+
+</div>
+
+</div>
+
+
+<!-- birthday music -->
+
+<audio id="music" loop>
+
+<source src="birthday_telugu.mp3" type="audio/mpeg">
+
+</audio>
+
+
+<script>
+
+/* open invitation */
+
+function openInvite(){
+
+document.getElementById("cover").style.display="none";
+document.getElementById("main").style.display="block";
+
+document.getElementById("music").play();
+
+}
+
+
+/* countdown */
+
+var birthday=new Date("March 29, 2026 18:00:00").getTime();
+
+setInterval(function(){
+
+var now=new Date().getTime();
+var distance=birthday-now;
+
+var d=Math.floor(distance/(1000*60*60*24));
+var h=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var m=Math.floor((distance%(1000*60*60))/(1000*60));
+var s=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("days").innerHTML=d;
+document.getElementById("hours").innerHTML=h;
+document.getElementById("minutes").innerHTML=m;
+document.getElementById("seconds").innerHTML=s;
+
+},1000);
+
+
+/* balloons */
+
+for(let i=0;i<12;i++){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+b.style.left=Math.random()*100+"%";
+b.style.background="hsl("+Math.random()*360+",70%,60%)";
+
+document.body.appendChild(b);
+
+}
+
+</script>
+
+</body>
+</html>
